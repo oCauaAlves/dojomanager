@@ -14,7 +14,7 @@ public class Matricula {
     private Long id;
 
     @Column(name = "data_matricula")
-    private LocalDate dataMAtricula;
+    private LocalDate dataMatricula;
 
     @Column(name = "dia_vencimento")
     private Integer diaVencimento;
@@ -31,8 +31,8 @@ public class Matricula {
 
     @PrePersist
     public void prePersist() {
-        if (dataMAtricula == null) {
-            dataMAtricula = LocalDate.now();
+        if (dataMatricula == null) {
+            dataMatricula = LocalDate.now();
         }
     }
 
