@@ -3,6 +3,7 @@ package com.cauaalves.dojomanager.service;
 import com.cauaalves.dojomanager.domain.Aluno;
 import com.cauaalves.dojomanager.dto.AlunoRequest;
 import com.cauaalves.dojomanager.dto.AlunoResponse;
+import com.cauaalves.dojomanager.exception.RegraNegocioException;
 import com.cauaalves.dojomanager.repository.AlunoRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -19,7 +20,7 @@ public class AlunoService {
 
     public AlunoResponse cadastrar(AlunoRequest request) {
         if(request.email() != null && alunoRepository.existsByEmail(request.email())) {
-            throw new RuntimeException("Email já cadastrado");
+            throw new RegraNegocioException("Email já cadastrado");
         }
 
         Aluno aluno = request.toEntity();
@@ -50,6 +51,6 @@ public class AlunoService {
 
 
     private Aluno buscarEntidadePorId(Long id) {
-        return alunoRepository.findById(id).orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
+        return alunoRepository.findById(id).orElseThrow(() -> new RegraNegocioException("Aluno não encontrado"));
     }
 }
